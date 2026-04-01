@@ -1,0 +1,29 @@
+financial_analysis_task:
+  description: >
+    Analyze the stock symbol {symbol}.
+    The Machine Learning model predicted a next-day price of ${predicted_price:.2f} compared to the current price of ${current_price:.2f}.
+    The MSE is {mse:.4f} and RMSE is {rmse:.4f}.
+    Provide a brief technical and financial overview of what these numbers imply.
+  expected_output: >
+    A few paragraphs providing a financial and technical analysis summarizing the ML model's confidence and price trajectory. Do NOT output JSON.
+
+market_research_task:
+  description: >
+    Analyze the sentiment for {symbol}.
+    The current sentiment score from recent news/financial text is {sentiment_score:.2f} (scale -1 to +1).
+    Discuss how this sentiment combined with broader market trends could act as a catalyst or a risk for the stock.
+  expected_output: >
+    A few paragraphs discussing market risks, sentiment implications, and catalysts. Do NOT output JSON.
+
+recommendation_task:
+  description: >
+    Based on the financial analysis and the market research, formulate the final recommendation report for {symbol}.
+    The ML model has assigned a preliminary decision of: {ml_decision}
+    Your job is to validate or add nuance to this decision. Synthesize everything into a final, crisp recommendation report.
+  expected_output: >
+    A comprehensive, plain text investment report. It must include sections for:
+    - Financial Insights
+    - Market Trends & Sentiment
+    - Key Risks
+    - Final Recommendation (BUY/HOLD/SELL)
+    Do NOT output JSON.
